@@ -60,14 +60,18 @@ function renderProjects() {
         
         const card = document.createElement('div');
         card.className = 'project-card';
+        card.style.cursor = 'pointer';
+        card.onclick = function() {
+            showProjectDetail(project);
+        };
         card.innerHTML = `
             <div class="project-img" style="background-image: url('${bgImage}')"></div>
             <div class="project-info">
                 <span class="project-type">${project.type}</span>
                 <h3 class="project-title">${project.name}</h3>
-                <p class="project-desc">${project.desc}</p>
+                <p class="project-desc" style="display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${project.desc}</p>
                 <!-- Only allow deletion for non-default projects ideally, but let's allow all for demo -->
-                <button class="delete-btn" onclick="deleteProject('${project.id}')"><i class="fa-solid fa-trash"></i> Remove</button>
+                <button class="delete-btn" onclick="deleteProject(event, '${project.id}')"><i class="fa-solid fa-trash"></i> Remove</button>
             </div>
         `;
         projectsGrid.appendChild(card);
@@ -75,7 +79,8 @@ function renderProjects() {
 }
 
 // Global function to delete a project
-window.deleteProject = function(id) {
+window.deleteProject = function(event, id) {
+    event.stopPropagation();
     if(confirm("Are you sure you want to remove this project?")) {
         projects = projects.filter(p => p.id !== id);
         localStorage.setItem('portfolioProjects', JSON.stringify(projects));
@@ -88,8 +93,10 @@ renderProjects();
 
 // --- Modal Logic ---
 const modal = document.getElementById('projectModal');
+const detailModal = document.getElementById('projectDetailModal');
 const addBtn = document.getElementById('addProjectBtn');
 const closeBtn = document.querySelector('.close-modal');
+const closeDetailBtn = document.querySelector('.close-detail-modal');
 const form = document.getElementById('addProjectForm');
 
 addBtn.onclick = function() {
@@ -100,10 +107,28 @@ closeBtn.onclick = function() {
     modal.style.display = "none";
 }
 
+closeDetailBtn.onclick = function() {
+    detailModal.style.display = "none";
+}
+
 window.onclick = function(event) {
     if (event.target == modal) {
         modal.style.display = "none";
     }
+    if (event.target == detailModal) {
+        detailModal.style.display = "none";
+    }
+}
+
+// Function to open project details
+function showProjectDetail(project) {
+    const bgImage = project.image ? project.image : 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1472&auto=format&fit=crop';
+    document.getElementById('detailImage').style.backgroundImage = `url('${bgImage}')`;
+    document.getElementById('detailTitle').textContent = project.name;
+    document.getElementById('detailType').textContent = project.type;
+    document.getElementById('detailDesc').textContent = project.desc;
+    
+    detailModal.style.display = 'flex';
 }
 
 // Handle Form Submission
@@ -113,22 +138,48 @@ form.addEventListener('submit', function(e) {
     const name = document.getElementById('pName').value;
     const type = document.getElementById('pType').value;
     const desc = document.getElementById('pDesc').value;
-    const image = document.getElementById('pImage').value;
+    const imageUrl = document.getElementById('pImage').value;
+    const imageFile = document.getElementById('pImageFile').files[0];
     
-    const newProject = {
-        id: 'proj-' + Date.now(),
-        name: name,
-        type: type,
-        desc: desc,
-        image: image
+    const createProject = (finalImageStr) => {
+        const newProject = {
+            id: 'proj-' + Date.now(),
+            name: name,
+            type: type,
+            desc: desc,
+            image: finalImageStr
+        };
+        
+        projects.push(newProject);
+        localStorage.setItem('portfolioProjects', JSON.stringify(projects));
+        
+        renderProjects();
+        
+        // Reset and close
+        form.reset();
+        modal.style.display = "none";
     };
-    
-    projects.push(newProject);
-    localStorage.setItem('portfolioProjects', JSON.stringify(projects));
-    
-    renderProjects();
-    
-    // Reset and close
-    form.reset();
-    modal.style.display = "none";
+
+    if (imageFile) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            createProject(event.target.result);
+        };
+        reader.readAsDataURL(imageFile);
+    } else {
+        createProject(imageUrl);
+    }
 });
+
+// --- Steam Menu Mobile/Touch Logic ---
+const steamItems = document.querySelectorAll('.steam-item');
+
+steamItems.forEach(item => {
+    item.addEventListener('click', function() {
+        // Remove active class from all items
+        steamItems.forEach(i => i.classList.remove('active'));
+        // Add active class to the clicked item
+        this.classList.add('active');
+    });
+});
+

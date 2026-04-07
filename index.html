@@ -170,11 +170,26 @@
                     <textarea id="pDesc" rows="4" required placeholder="Briefly describe the project's purpose and your role..."></textarea>
                 </div>
                 <div class="form-group">
-                    <label for="pImage">Image URL (Optional)</label>
+                    <label for="pImageFile">Upload Image from Device (Optional)</label>
+                    <input type="file" id="pImageFile" accept="image/*" style="padding: 10px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; width: 100%; color: white; cursor: pointer;">
+                </div>
+                <div class="form-group">
+                    <label for="pImage">Or Image URL</label>
                     <input type="url" id="pImage" placeholder="https://example.com/image.jpg">
                 </div>
                 <button type="submit" class="btn primary-btn submit-btn">Deploy Project</button>
             </form>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div id="projectDetailModal" class="modal">
+        <div class="modal-content glass-panel" style="max-width: 600px;">
+            <span class="close-detail-modal close-modal">&times;</span>
+            <div id="detailImage" style="width: 100%; height: 250px; background-size: cover; background-position: center; border-radius: 8px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,0.1);"></div>
+            <h2 id="detailTitle" style="margin-bottom: 5px; color: #fff;">Project Title</h2>
+            <p id="detailType" class="highlight" style="margin-bottom: 20px; font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Project Type</p>
+            <p id="detailDesc" style="color: var(--text-muted); line-height: 1.6; font-size: 1.05rem;">Detailed description goes here...</p>
         </div>
     </div>
 

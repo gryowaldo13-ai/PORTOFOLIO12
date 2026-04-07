@@ -294,7 +294,7 @@ nav {
     background: var(--surface-color);
     border: 1px solid rgba(255,255,255,0.05);
 }
-.steam-item:hover {
+.steam-item:hover, .steam-item.active {
     flex: 3;
     border-color: var(--primary-color);
 }
@@ -307,7 +307,7 @@ nav {
     transition: opacity 0.5s;
     filter: grayscale(80%) sepia(20%) hue-rotate(180deg);
 }
-.steam-item:hover .steam-bg {
+.steam-item:hover .steam-bg, .steam-item.active .steam-bg {
     opacity: 0.8;
     filter: none;
 }
@@ -336,9 +336,9 @@ nav {
 .steam-content h3 { font-size: 1.5rem; margin-bottom: 5px; white-space: nowrap; }
 .steam-content p { font-size: 0.9rem; opacity: 0; transition: opacity 0.5s; white-space: nowrap; }
 
-.steam-item:hover .steam-content { transform: translateY(0); }
-.steam-item:hover .steam-content p { opacity: 1; }
-.steam-item:hover .steam-content i { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
+.steam-item:hover .steam-content, .steam-item.active .steam-content { transform: translateY(0); }
+.steam-item:hover .steam-content p, .steam-item.active .steam-content p { opacity: 1; }
+.steam-item:hover .steam-content i, .steam-item.active .steam-content i { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.5); }
 
 /* Projects Section */
 .projects-header {
@@ -463,6 +463,6 @@ footer { text-align: center; padding: 30px; border-top: 1px solid rgba(255,255,2
     .education { margin: 0 auto 40px; }
     .contact-container { flex-direction: column; padding: 30px; }
     .glitch { font-size: 3rem; }
-    .steam-menu { flex-direction: column; height: 600px;}
-    .steam-item:hover { flex: 2; }
+    .steam-menu { flex-direction: column; height: 550px;}
+    .steam-item:hover, .steam-item.active { flex: 2.5; }
 }
